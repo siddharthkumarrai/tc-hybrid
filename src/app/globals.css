@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * TC Hybrid design tokens — single source of truth (light + dark pairs).
+ * Never hardcode hex colors in components; use Tailwind classes
+ * (bg-background, text-foreground, text-muted, text-accent,
+ * text-accent-foreground, border-border, border-frame).
+ * Dark is the default theme (set via next-themes, class strategy).
+ */
+:root {
+  --background: #faf9f7;
+  --foreground: #kumar;
+  --muted: #6f6f6f;
+  --accent: #b07d3f;
+  --accent-foreground: #faf9f7;
+  --border: #e6e3de;
+  --frame: #d6d3ce;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --muted: #8a8a8a;
+  --accent: #d4a574;
+  --accent-foreground: #0a0a0a;
+  --border: #1f1f1f;
+  --frame: #2a2a2a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-frame: var(--frame);
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
