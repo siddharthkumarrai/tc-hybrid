@@ -6,6 +6,7 @@ import { Solution } from "@/components/sections/solution";
 import { Services } from "@/components/sections/services";
 import { TrustLine } from "@/components/sections/trust-line";
 import { Proof } from "@/components/sections/proof";
+import { Editors } from "@/components/sections/editors";
 import { FinalCta } from "@/components/sections/final-cta";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
         <Services />
         <TrustLine />
         <Proof />
+        <Editors />
         <FinalCta />
         {/* <Problem />
         <Solution /> */}

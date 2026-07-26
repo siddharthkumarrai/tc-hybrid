@@ -19,3 +19,18 @@ export interface ProofItem {
   /** True when no real asset exists yet — renders "Case Study Coming Soon" */
   comingSoon?: boolean;
 }
+
+
+export interface EditorSocial {
+  label: string;
+  url: string;
+}
+
+export interface Editor {
+  id: string;
+  name: string;
+  role: string;
+  photo: string;
+  portfolioUrl: string;
+  socials: EditorSocial[];
+}
