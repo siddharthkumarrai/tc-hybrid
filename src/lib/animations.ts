@@ -26,3 +26,29 @@ export const staggerContainer: Variants = {
 
 /** Standard whileInView props for scroll-reveal sections */
 export const viewportOnce = { once: true, margin: "-80px" } as const;
+
+
+/*
+ * Proof lightbox — backdrop fades in, card scales up from slightly-smaller
+ * to full size (reads as "coming toward you" on the Z-axis) and reverses
+ * on close. Kept snappier than scroll-reveal since it's a direct response
+ * to a click, not something drifting into view.
+ */
+export const lightboxBackdrop: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.3, ease: "easeOut" } },
+};
+
+export const lightboxCard: Variants = {
+  hidden: { opacity: 0, scale: 0.85 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.9,
+    transition: { duration: 0.25, ease: "easeIn" },
+  },
+};
